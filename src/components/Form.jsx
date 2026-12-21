@@ -1,19 +1,23 @@
 import { useState } from "react";
 
 function Form(props) {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
+  const [dueDate, setDueDate] = useState("");
 
-  // NOTE: As written, this function has a bug: it doesn't prevent the user
-  // from submitting an empty form. This is left as an exercise for developers
-  // working through MDN's React tutorial.
   function handleSubmit(event) {
     event.preventDefault();
-    props.addTask(name);
+    if (name.trim() === "") return;
+    props.addTask(name, dueDate);
     setName("");
+    setDueDate("");
   }
 
   function handleChange(event) {
     setName(event.target.value);
+  }
+
+  function handleDateChange(event) {
+    setDueDate(event.target.value);
   }
 
   return (
@@ -33,6 +37,19 @@ function Form(props) {
         value={name}
         onChange={handleChange}
       />
+
+      <div style={{ marginTop: "0.5rem", marginBottom: "0.5rem" }}>
+        <label htmlFor="new-todo-date" style={{ marginRight: "0.5rem" }}>
+          Due date (optional):
+        </label>
+        <input
+          type="date"
+          id="new-todo-date"
+          value={dueDate}
+          onChange={handleDateChange}
+        />
+      </div>
+
       <button type="submit" className="btn btn__primary btn__lg">
         Add
       </button>

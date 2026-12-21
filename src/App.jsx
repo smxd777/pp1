@@ -1,3 +1,4 @@
+import { isOverdue } from "./utils";
 import { useState, useRef, useEffect } from "react";
 import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
@@ -16,6 +17,7 @@ const FILTER_MAP = {
   All: () => true,
   Active: (task) => !task.completed,
   Completed: (task) => task.completed,
+  Overdue: (task) => isOverdue(task),
 };
 
 const FILTER_NAMES = Object.keys(FILTER_MAP);
@@ -42,32 +44,30 @@ function App(props) {
     setTasks(remainingTasks);
   }
 
-  function editTask(id, newName) {
-    const editedTaskList = tasks.map((task) => {
-      // if this task has the same ID as the edited task
-      if (id === task.id) {
-        // Copy the task and update its name
-        return { ...task, name: newName };
-      }
-      // Return the original task if it's not the edited task
-      return task;
-    });
-    setTasks(editedTaskList);
-  }
-
-  const taskList = tasks
-    ?.filter(FILTER_MAP[filter])
-    .map((task) => (
-      <Todo
-        id={task.id}
-        name={task.name}
-        completed={task.completed}
-        key={task.id}
-        toggleTaskCompleted={toggleTaskCompleted}
-        deleteTask={deleteTask}
-        editTask={editTask}
-      />
-    ));
+function editTask(id, newName, newDueDate) {
+  const editedTaskList = tasks.map((task) => {
+    if (id === task.id) {
+      return { ...task, name: newName, dueDate: newDueDate };
+    }
+    return task;
+  });
+  setTasks(editedTaskList);
+}
+const taskList = tasks
+  ?.filter(FILTER_MAP[filter])
+  .map((task) => (
+    <Todo
+      id={task.id}
+      name={task.name}
+      completed={task.completed}
+      dueDate={task.dueDate}
+      isOverdue={isOverdue(task)}
+      key={task.id}
+      toggleTaskCompleted={toggleTaskCompleted}
+      deleteTask={deleteTask}
+      editTask={editTask}
+    />
+  ));
 
   const filterList = FILTER_NAMES.map((name) => (
     <FilterButton
@@ -78,11 +78,15 @@ function App(props) {
     />
   ));
 
-  function addTask(name) {
-    const newTask = { id: "todo-" + nanoid(), name: name, completed: false };
-    setTasks([...tasks, newTask]);
-  }
-
+ function addTask(name, dueDate = "") {
+  const newTask = {
+    id: "todo-" + nanoid(),
+    name: name,
+    completed: false,
+    dueDate: dueDate,
+  };
+  setTasks([...tasks, newTask]);
+}
   const tasksNoun = taskList.length !== 1 ? "tasks" : "task";
   const headingText = `${taskList.length} ${tasksNoun} remaining`;
 

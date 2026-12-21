@@ -294,3 +294,25 @@ body {
   opacity: 1;
 }
 /* End checkbox styles */
+/* Стили для просроченных задач */
+.todo.overdue {
+  background-color: #ffe6e6;
+  border-left: 4px solid #e74c3c;
+  padding-left: 0.5rem;
+}
+
+.todo.overdue .todo-label {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.due-date {
+  font-size: 0.85em;
+  color: #666;
+  margin-left: 0.3rem;
+}
+
+.todo.overdue .due-date {
+  color: #e74c3c;
+  font-weight: bold;
+}
