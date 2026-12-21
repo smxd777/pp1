@@ -1,46 +1,90 @@
-# todo-react
+# TodoReact — Модуль сроков выполнения задач
 
-Sample todo app built with the React/ReactDOM framework. For the accompanying documentation, see
-[Understanding client-side JavaScript frameworks
-: React tutorials](https://wiki.developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks#React_tutorials).
+## Назначение приложения
 
-For the live version, see https://mdn.github.io/todo-react/.
+Учебное приложение **TodoMatic** (список дел) на React с добавленным модулем сроков выполнения задач.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Исходный проект: [mdn/todo-react](https://github.com/mdn/todo-react)
 
-## Getting started
+## Сведения об авторе и варианте
 
-To get this app running locally, you'll need to have [Node.js](https://nodejs.org/en/) and [Yarn](https://yarnpkg.com/getting-started/install) installed on your machine.
-In the project directory, you can run:
+- **Студент:** Мацера Егор Андреевич
+- **Группа:** И9-23В
+- **Вариант:** 5
+- **Задание:** Модуль сроков выполнения задач
+- **Практика:** ПП.02.01 по ПМ.02 «Осуществление интеграции программных модулей»
+- **Специальность:** 09.02.07 «Информационные системы и программирование»
+
+## Требования к окружению
+
+- Node.js (рекомендуется LTS, версия 18+)
+- Yarn или npm
+- Современный браузер (Chrome, Firefox, Edge)
+
+## Установка зависимостей
 
 ```bash
-yarn && yarn start
+# Клонирование репозитория
+git clone <адрес_вашего_репозитория>
+cd <название_папки>
+
+# Установка зависимостей
+yarn
+# или
+npm install
 ```
 
-More information about the available commands can be found in the [Contributing](CONTRIBUTING.md) guide.
+## Команды запуска и сборки
 
-## Learn More
+| Команда          | Описание                              |
+|------------------|---------------------------------------|
+| `yarn dev`       | Запуск в режиме разработки            |
+| `npm run dev`    | Запуск в режиме разработки (через npm)|
+| `yarn build`     | Сборка production-версии              |
+| `yarn preview`   | Предпросмотр собранного приложения    |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+После `yarn dev` откройте в браузере адрес, который покажет Vite (обычно `http://127.0.0.1:5173/`).
 
-The following sections are recommended:
+## Пример использования нового модуля
 
-- [Code Splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-- [Analyzing the Bundle Size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-- [Making a Progressive Web App](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-- [Advanced Configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-- [Deployment](https://facebook.github.io/create-react-app/docs/deployment)
-- [npm run build fails to minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. В форме добавления задачи введите название.
+2. При желании укажите дату завершения (поле «Due date»).
+3. Нажмите **Add**.
+4. В списке задач с датой отображается срок `(до ГГГГ-ММ-ДД)`.
+5. Просроченные незавершённые задачи выделяются красным.
+6. Используйте фильтр **Overdue**, чтобы увидеть только просроченные задачи.
+7. При редактировании задачи можно изменить или удалить дату.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Известные ограничения
 
-## Contributing
+- Дата сравнивается по календарному дню (время не учитывается).
+- Сегодняшняя дата **не** считается просроченной.
+- Выполненные задачи не считаются просроченными, даже если дата прошла.
+- Данные хранятся только в памяти браузера (при перезагрузке страницы сбрасываются).
+- Нет серверной части и постоянного хранения.
 
-Our project welcomes contributions from any member of our community.
-To get started contributing, please see our [Contributor Guide](CONTRIBUTING.md).
+## Структура проекта (важные файлы)
 
-By participating in and contributing to our projects and discussions, you acknowledge that you have read and agree to our [Code of Conduct](CODE_OF_CONDUCT.md).
+```
+├── src/
+│   ├── App.jsx
+│   ├── main.jsx
+│   ├── utils.js              ← функция isOverdue
+│   ├── index.css
+│   └── components/
+│       ├── Form.jsx
+│       ├── Todo.jsx
+│       └── FilterButton.jsx
+├── TASK.md
+├── BASELINE.md
+├── TESTING.md
+├── docs/
+│   └── CHANGES.md
+├── test-data/
+└── README.md
+```
 
-## License
+## Лицензия
 
-This project is licensed under the [LICENSE](LICENSE).
+Исходный проект распространяется под лицензией **MPL-2.0**.  
+Все авторские уведомления и лицензионные файлы сохранены.
